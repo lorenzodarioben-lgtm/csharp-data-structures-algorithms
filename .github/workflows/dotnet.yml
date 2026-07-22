@@ -6,9 +6,18 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: dotnet-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CI: true
 
     steps:
       - name: Checkout
@@ -23,10 +32,13 @@ jobs:
         run: dotnet restore
 
       - name: Build
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build csharp-data-structures-algorithms.sln --configuration Release --no-restore
 
       - name: Run tests
-        run: dotnet run --configuration Release --project tests/CSharpDataStructuresAlgorithms.Tests/CSharpDataStructuresAlgorithms.Tests.csproj --no-build
+        run: dotnet test tests/CSharpDataStructuresAlgorithms.Tests/CSharpDataStructuresAlgorithms.Tests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory TestResults --logger "trx;LogFileName=tests.trx"
 
       - name: Format
         run: dotnet format --verify-no-changes --no-restore
+
+      - name: Compile benchmarks
+        run: dotnet build benchmarks/CSharpDataStructuresAlgorithms.Benchmarks/CSharpDataStructuresAlgorithms.Benchmarks.csproj --configuration Release --no-restore
