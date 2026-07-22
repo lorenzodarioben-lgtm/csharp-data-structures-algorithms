@@ -11,6 +11,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSharpDataStructuresAlgorithms.Tests", "tests\CSharpDataStructuresAlgorithms.Tests\CSharpDataStructuresAlgorithms.Tests.csproj", "{7FDF9EF6-8256-4C54-9549-55848EA85773}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "benchmarks", "benchmarks", "{D43F8DFE-5937-4EEC-A7E4-9E55E8EDB4A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSharpDataStructuresAlgorithms.Benchmarks", "benchmarks\CSharpDataStructuresAlgorithms.Benchmarks\CSharpDataStructuresAlgorithms.Benchmarks.csproj", "{B153C56F-7F3D-4C02-96F5-1C2B5B11989A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +49,10 @@ Global
 		{7FDF9EF6-8256-4C54-9549-55848EA85773}.Release|x64.Build.0 = Release|Any CPU
 		{7FDF9EF6-8256-4C54-9549-55848EA85773}.Release|x86.ActiveCfg = Release|Any CPU
 		{7FDF9EF6-8256-4C54-9549-55848EA85773}.Release|x86.Build.0 = Release|Any CPU
+		{B153C56F-7F3D-4C02-96F5-1C2B5B11989A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B153C56F-7F3D-4C02-96F5-1C2B5B11989A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B153C56F-7F3D-4C02-96F5-1C2B5B11989A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B153C56F-7F3D-4C02-96F5-1C2B5B11989A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,5 +60,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{2977CD7A-D705-4F3B-9718-6C7A4E45FCD1} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{7FDF9EF6-8256-4C54-9549-55848EA85773} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{B153C56F-7F3D-4C02-96F5-1C2B5B11989A} = {D43F8DFE-5937-4EEC-A7E4-9E55E8EDB4A1}
 	EndGlobalSection
 EndGlobal

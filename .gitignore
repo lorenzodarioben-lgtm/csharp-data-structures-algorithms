@@ -4,6 +4,7 @@
 artifacts/
 TestResults/
 coverage/
+BenchmarkDotNet.Artifacts/
 *.trx
 *.coverage
 *.coveragexml
