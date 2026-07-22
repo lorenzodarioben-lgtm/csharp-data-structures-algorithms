@@ -2,29 +2,11 @@
 
 internal sealed class TestRunner
 {
-    private int _passed;
-    private int _failed;
-
     public void Run(string name, Action test)
     {
-        try
-        {
-            test();
-            _passed++;
-            Console.WriteLine($"PASS {name}");
-        }
-        catch (Exception ex)
-        {
-            _failed++;
-            Console.WriteLine($"FAIL {name}: {ex.GetType().Name}: {ex.Message}");
-        }
-    }
-
-    public int Finish()
-    {
-        Console.WriteLine();
-        Console.WriteLine($"Test result: {_passed} passed, {_failed} failed, {_passed + _failed} total.");
-        return _failed == 0 ? 0 : 1;
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentNullException.ThrowIfNull(test);
+        test();
     }
 }
 
