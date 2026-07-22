@@ -29,6 +29,9 @@ public sealed class Graph<TNode> where TNode : notnull
     /// <summary>Gets the number of logical edges in the graph.</summary>
     public int EdgeCount { get; private set; }
 
+    /// <summary>Gets the comparer used to identify equivalent nodes.</summary>
+    public IEqualityComparer<TNode> NodeComparer => _adjacency.Comparer;
+
     /// <summary>Gets a snapshot of nodes in insertion order.</summary>
     public IReadOnlyList<TNode> Nodes => _nodes.ToArray();
 
@@ -80,7 +83,7 @@ public sealed class Graph<TNode> where TNode : notnull
 
     private List<TNode> GetNeighbors(TNode node, string parameterName) => _adjacency[GetCanonicalNode(node, parameterName)];
 
-    private TNode GetCanonicalNode(TNode node, string parameterName)
+    internal TNode GetCanonicalNode(TNode node, string parameterName)
     {
         ValidateNode(node, parameterName);
         foreach (TNode existing in _nodes)
