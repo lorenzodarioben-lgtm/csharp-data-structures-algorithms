@@ -1,102 +1,168 @@
-﻿# C# Data Structures and Algorithms
+# C# Data Structures and Algorithms
 
-A focused C# portfolio library containing custom implementations of core data structures and algorithms. It is designed to show implementation work, algorithmic reasoning, validation behavior, and automated testing, with a clean project layout and no generated build artifacts committed.
+A readable .NET 9 library of custom data structures and algorithms. The project is built as a portfolio-quality implementation exercise: public APIs have explicit contracts, generic collections accept comparers where ordering or equality matters, and every feature is covered by automated tests.
 
-## Technical Purpose
+## Highlights
 
-The project collects complementary collection types, sorting algorithms, graph/grid traversal, and dynamic-programming examples into one reusable .NET solution. The code favors clear contracts and testability while preserving the custom algorithm implementations rather than replacing them with framework shortcuts.
+- Custom dynamic array, binary heap, doubly linked list, disjoint set, AVL tree, trie, and LRU cache.
+- Generic directed or undirected adjacency-list graphs with deterministic enumeration.
+- Breadth-first search, depth-first search, Dijkstra shortest paths, A* pathfinding, topological sorting, and directed-cycle detection.
+- Comparison-based sorting, dynamic programming examples, and a grid traversal problem.
+- xUnit test suite, coverage collection in continuous integration, and BenchmarkDotNet performance scenarios.
 
-## Included Implementations
-
-| Area | Type | Key Techniques | Time Complexity | Auxiliary Space |
-| --- | --- | --- | --- | --- |
-| Collections | `Vector<T>` | Dynamic array growth, indexed operations, binary search over sorted data, sorter injection | Access O(1), append amortized O(1), insert/remove O(n), binary search O(log n) | O(n) storage |
-| Sorting | `MergeSortTopDown` | Recursive divide-and-conquer merge sort, stable merge | O(n log n) | O(n) |
-| Sorting | `MergeSortBottomUp` | Iterative run merging, stable merge | O(n log n) | O(n) |
-| Sorting | `RandomizedQuickSort` | Random pivot selection, in-place partitioning | Average O(n log n), worst O(n^2) | Average O(log n) stack, worst O(n) stack |
-| Collections | `Heap<TKey, TValue>` | Binary heap, comparer-driven priority, bottom-up heap construction, delete, decrease-key handles | Peek O(1), insert/delete/decrease-key O(log n), build heap O(n) | O(n) storage |
-| Collections | `DoublyLinkedList<T>` | Head/tail sentinels, node handles, O(1) insertion/removal by node | Add/remove by node O(1), find O(n) | O(n) storage |
-| Grid Algorithms | `FungusInfestationSolver` | Multi-source BFS for infection, BFS for safe player traversal | O(rows * columns) | O(rows * columns) |
-| Dynamic Programming | `MinimumDequePartitionSolver` | Rank compression, segment feasibility checks, prefix DP | O(n^3 log n) | O(n^2) |
-| Dynamic Programming | `CoinRepresentationCounter` | Recurrence over parity, memoization | O(k^2) memoized states where k is the bit length of the sum | O(k^2) |
-
-## Implementation Details
-
-- Generic comparer support is used by the sorting algorithms, vector sorting, binary search, and heap priority order.
-- The heap returns node handles so `DecreaseKey` can validate that the target is still present and update its position after swaps.
-- The doubly linked list uses sentinel nodes to simplify boundary cases and tracks node ownership to prevent cross-list corruption.
-- Randomized quicksort keeps the custom partitioning logic and only randomizes pivot selection.
-- The grid solver computes infection arrival times first, then only allows player moves that reach a cell strictly before infection.
-- The minimum-deques solver expects distinct integer values and rejects duplicates because the rank-based formulation depends on unique ranks.
-- The coin-representation solver counts ways to form a non-negative sum using two coins of each power of two.
-
-## Repository Structure
+## Project Layout
 
 ```text
 .
-|-- src/
-|   `-- CSharpDataStructuresAlgorithms/
-|       |-- Collections/
-|       |-- DynamicProgramming/
-|       |-- Grid/
-|       `-- Sorting/
-|-- tests/
-|   `-- CSharpDataStructuresAlgorithms.Tests/
-|       |-- Collections/
-|       |-- DynamicProgramming/
-|       |-- Grid/
-|       `-- Sorting/
-|-- .github/workflows/dotnet.yml
-|-- .gitignore
-|-- LICENSE
-|-- README.md
-`-- csharp-data-structures-algorithms.sln
+|-- src/CSharpDataStructuresAlgorithms/
+|   |-- Collections/                 Custom collection implementations
+|   |-- DynamicProgramming/          Memoization and partitioning examples
+|   |-- Graphs/                      Graph models and graph algorithms
+|   |-- Grid/                        Grid traversal example
+|   `-- Sorting/                     In-place comparison sorters
+|-- tests/CSharpDataStructuresAlgorithms.Tests/
+|-- benchmarks/CSharpDataStructuresAlgorithms.Benchmarks/
+|-- docs/DESIGN.md
+`-- .github/workflows/dotnet.yml
 ```
 
-## Build and Test
+## Implementations and Complexity
 
-Requirements:
+| Area | Implementation | Representative operations | Time complexity | Additional space |
+| --- | --- | --- | --- | --- |
+| Collections | `Vector<T>` | indexed access, append, insert/remove, binary search | O(1), amortized O(1), O(n), O(log n) | O(n) storage |
+| Collections | `DoublyLinkedList<T>` | insert/remove with an active node handle | O(1) | O(n) storage |
+| Collections | `Heap<TKey, TValue>` | peek, insert, delete, decrease key | O(1), O(log n), O(log n), O(log n) | O(n) |
+| Collections | `DisjointSet<T>` | make set, find, union | O(1), amortized O(α(n)), amortized O(α(n)) | O(n) |
+| Collections | `AvlTree<T>` | add, lookup, remove, ordered enumeration | O(log n), O(log n), O(log n), O(n) | O(n) |
+| Collections | `Trie` | add, exact lookup, remove, prefix lookup | O(k), O(k), O(k), O(p + r) | O(total characters) |
+| Collections | `LruCache<TKey, TValue>` | set, get, remove, eviction | O(1) | O(capacity) |
+| Sorting | Merge sort and randomized quicksort | range sort | O(n log n) average; quicksort O(n²) worst case | merge O(n); quicksort stack O(log n) average |
+| Graphs | BFS and DFS | reachable traversal | O(V + E) | O(V) |
+| Graphs | Dijkstra | single-source shortest paths with non-negative weights | O((V + E) log V) | O(V) |
+| Graphs | A* | least-cost route with finite caller heuristic | O((V + E) log V) | O(V) |
+| Graphs | Topological sort and cycle detection | directed graph analysis | O(V + E) | O(V) |
+| Grid | `FungusInfestationSolver` | multi-source infection and safe-route traversal | O(rows × columns) | O(rows × columns) |
+| Dynamic programming | `MinimumDequePartitionSolver` | rank-based partition search | O(n³ log n) | O(n²) |
+| Dynamic programming | `CoinRepresentationCounter` | memoized binary recurrence | O(k²), k = bit length | O(k²) |
 
-- .NET SDK 9.x
+`r` in trie prefix lookup is the total character count in the returned strings. `α(n)` is the inverse Ackermann function.
 
-Restore dependencies:
+## Quick Examples
+
+### Generic collections with comparers
+
+```csharp
+var priority = Comparer<Job>.Create((left, right) => left.Priority.CompareTo(right.Priority));
+var queue = new Heap<Job, string>(priority);
+queue.Insert(new Job(2), "background");
+queue.Insert(new Job(1), "interactive");
+
+string next = queue.Delete().Value; // interactive
+```
+
+```csharp
+var cache = new LruCache<string, string>(capacity: 2);
+cache.Set("profile:42", "cached profile");
+cache.TryGetValue("profile:42", out string? profile);
+```
+
+### Traversal and shortest paths
+
+```csharp
+var graph = new Graph<string>();
+foreach (string node in new[] { "build", "test", "package" })
+{
+    graph.AddNode(node);
+}
+
+graph.AddEdge("build", "test");
+graph.AddEdge("test", "package");
+IReadOnlyList<string> order = TopologicalSort.Sort(graph);
+```
+
+```csharp
+var map = new WeightedGraph<string>();
+foreach (string node in new[] { "start", "mid", "goal" })
+{
+    map.AddNode(node);
+}
+
+map.AddEdge("start", "mid", 2);
+map.AddEdge("mid", "goal", 3);
+PathSearchResult<string> route = AStarPathfinding.FindPath(map, "start", "goal", static (_, _) => 0);
+// route.Found is true, route.Path is [start, mid, goal], route.TotalCost is 5.
+```
+
+### Prefix lookup and balanced search
+
+```csharp
+var words = new Trie();
+words.Add("cart");
+words.Add("card");
+IReadOnlyList<string> matches = words.FindByPrefix("car");
+
+var tree = new AvlTree<int>();
+tree.Add(30);
+tree.Add(10);
+tree.Add(20); // performs an LR rebalance
+```
+
+## Contracts and Validation
+
+- Graph nodes must be added before edges. Duplicate endpoint pairs are ignored, graph enumeration preserves insertion order, and undirected edges count as one logical edge.
+- Weighted graphs accept finite weights; Dijkstra and A* reject negative weights because their correctness requires non-negative costs.
+- Dijkstra returns positive infinity and an empty route for a known but unreachable node. A* reports an unsuccessful `PathSearchResult` with the same conventions.
+- A* requires finite heuristic values. It safely reopens improved nodes and continues processing the frontier, so finite inconsistent heuristics do not reduce route optimality.
+- Topological operations only accept directed graphs. Sorting a cyclic graph throws `InvalidOperationException`.
+- `DisjointSet<T>`, graph types, and `LruCache<TKey, TValue>` support equality comparers. `Vector<T>`, heap, AVL tree, and sorters support ordering comparers, including for types that do not implement `IComparable<T>`.
+- The AVL tree rejects duplicate values and exposes `ValidateInvariants()` for diagnostics and tests.
+- The trie stores non-empty strings. `FindByPrefix("")` intentionally enumerates all stored words in ordinal lexical order.
+- The LRU cache requires a positive capacity; reads and writes both update recency.
+- Linked-list and heap node handles are checked for ownership and active membership before handle-based operations proceed.
+
+More implementation details and extension points are documented in [docs/DESIGN.md](docs/DESIGN.md).
+
+## Build, Test, and Format
+
+Requirements: .NET SDK 9.x.
 
 ```powershell
 dotnet restore
+dotnet build csharp-data-structures-algorithms.sln --configuration Release --no-restore
+dotnet test csharp-data-structures-algorithms.sln --configuration Release --no-restore
+dotnet format --verify-no-changes --no-restore
 ```
 
-Build in Release configuration:
+Run tests with a cross-platform coverage report:
 
 ```powershell
-dotnet build --configuration Release --no-restore
+dotnet test tests/CSharpDataStructuresAlgorithms.Tests/CSharpDataStructuresAlgorithms.Tests.csproj --configuration Release --collect:"XPlat Code Coverage" --results-directory TestResults
 ```
 
-Run the automated test suite:
+`TestResults/`, build output, benchmark artifacts, and IDE state are ignored by version control.
+
+## Benchmarks
+
+The benchmark project measures vector append, heap work, graph traversal, Dijkstra pathfinding, AVL lookup, and trie prefix lookup at multiple input sizes. It is compiled with the solution but not run in CI because reliable benchmark measurement uses separate processes and takes longer than a verification build.
 
 ```powershell
-dotnet run --configuration Release --project tests\CSharpDataStructuresAlgorithms.Tests\CSharpDataStructuresAlgorithms.Tests.csproj --no-build
+dotnet run --configuration Release --project benchmarks/CSharpDataStructuresAlgorithms.Benchmarks/CSharpDataStructuresAlgorithms.Benchmarks.csproj
 ```
 
-The test project is a dependency-free console test runner. It exits with code `1` on failure, which keeps local and CI execution simple without requiring external test packages.
+See [benchmarks/README.md](benchmarks/README.md) for focused benchmark filters.
 
-## Testing Summary
+## Continuous Integration
 
-The automated tests cover:
+The GitHub Actions workflow runs on pushes and pull requests targeting `main`. It restores dependencies, checks formatting, performs a warning-free Release build, runs xUnit tests with coverage collection, and compiles the benchmark project without executing full benchmark measurements.
 
-- Vector growth, indexing, insertion, removal, sorting, binary search, and invalid arguments.
-- Merge sort and quicksort full-array sorting, subrange sorting, custom comparers, and invalid ranges.
-- Heap insertion, deletion, comparer-driven max-heap behavior, bottom-up construction, decrease-key, clear, and invalid handles.
-- Doubly linked-list sentinel behavior, insertion before/after nodes, removal, null values, and invalid node ownership.
-- Grid BFS finite survival, indefinite survival, no-fungus cases, unsafe route blocking, and malformed grids.
-- Minimum-deques known examples, sorted/reverse inputs, empty input, duplicate rejection, and null rejection.
-- Coin-representation small known values, large deterministic calls, and negative input rejection.
+## Limitations and Next Steps
 
-## Design Decisions
-
-The repository groups related collection, sorting, traversal, and dynamic-programming examples into one cohesive library rather than splitting them across many small projects. This keeps the public surface coherent: one collections namespace, one sorting namespace, one grid-algorithm namespace, and one dynamic-programming namespace.
-
-Build artifacts, binaries, and IDE files are excluded from version control. The test suite uses compact, hand-written examples rather than generated fixtures so the repository stays readable and maintainable.
+- Graph storage is optimized for readable adjacency-list operations rather than dense matrix workloads.
+- Dijkstra and A* intentionally exclude negative-weight routing; a future Bellman-Ford implementation would cover that use case.
+- The trie currently uses ordinal character matching. Culture-specific matching or normalized token pipelines can be layered above it when required.
+- The collection types are not synchronized for concurrent mutation; callers should coordinate access or use a concurrency-oriented abstraction where that is required.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
