@@ -23,7 +23,6 @@ public sealed class RandomizedQuickSort : ISorter
     }
 
     public void Sort<T>(T[] array, int index, int length, IComparer<T>? comparer = null)
-        where T : IComparable<T>
     {
         IComparer<T> order = SortGuard.Validate(array, index, length, comparer);
         if (length <= 1)
@@ -35,7 +34,6 @@ public sealed class RandomizedQuickSort : ISorter
     }
 
     private void SortRange<T>(T[] array, int low, int high, IComparer<T> comparer)
-        where T : IComparable<T>
     {
         if (low >= high)
         {
@@ -51,7 +49,6 @@ public sealed class RandomizedQuickSort : ISorter
     }
 
     private static int Partition<T>(T[] array, int low, int high, IComparer<T> comparer)
-        where T : IComparable<T>
     {
         T pivot = array[high];
         int storeIndex = low;

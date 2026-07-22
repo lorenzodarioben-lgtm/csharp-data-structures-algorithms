@@ -5,7 +5,7 @@ namespace CSharpDataStructuresAlgorithms.Collections;
 /// <summary>
 /// Binary heap backed by a one-based array layout. The supplied comparer controls whether it behaves as a min-heap or max-heap.
 /// </summary>
-public sealed class Heap<TKey, TValue> where TKey : IComparable<TKey>
+public sealed class Heap<TKey, TValue>
 {
     private readonly IComparer<TKey> _comparer;
     private readonly List<Node> _items = new() { new Node(default!, default!, 0) };

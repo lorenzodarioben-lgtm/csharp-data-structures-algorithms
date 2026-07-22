@@ -6,7 +6,7 @@ namespace CSharpDataStructuresAlgorithms.Collections;
 /// <summary>
 /// Generic dynamic array with indexed access, insertion, removal, sorting and binary search support.
 /// </summary>
-public sealed class Vector<T> where T : IComparable<T>
+public sealed class Vector<T>
 {
     private const int DefaultCapacity = 10;
     private T[] _items;

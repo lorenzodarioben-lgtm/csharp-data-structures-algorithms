@@ -3,7 +3,6 @@
 internal static class SortGuard
 {
     public static IComparer<T> Validate<T>(T[] array, int index, int length, IComparer<T>? comparer)
-        where T : IComparable<T>
     {
         ArgumentNullException.ThrowIfNull(array);
 

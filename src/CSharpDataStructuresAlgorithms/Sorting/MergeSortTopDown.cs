@@ -6,7 +6,6 @@
 public sealed class MergeSortTopDown : ISorter
 {
     public void Sort<T>(T[] array, int index, int length, IComparer<T>? comparer = null)
-        where T : IComparable<T>
     {
         IComparer<T> order = SortGuard.Validate(array, index, length, comparer);
         if (length <= 1)
@@ -19,7 +18,6 @@ public sealed class MergeSortTopDown : ISorter
     }
 
     private static void SplitAndSort<T>(T[] array, T[] auxiliary, int low, int high, IComparer<T> comparer)
-        where T : IComparable<T>
     {
         if (low >= high)
         {
@@ -33,7 +31,6 @@ public sealed class MergeSortTopDown : ISorter
     }
 
     private static void Merge<T>(T[] array, T[] auxiliary, int low, int middle, int high, IComparer<T> comparer)
-        where T : IComparable<T>
     {
         for (int i = low; i <= high; i++)
         {

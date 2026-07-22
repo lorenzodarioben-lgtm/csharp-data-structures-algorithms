@@ -5,6 +5,5 @@
 /// </summary>
 public interface ISorter
 {
-    void Sort<T>(T[] array, int index, int length, IComparer<T>? comparer = null)
-        where T : IComparable<T>;
+    void Sort<T>(T[] array, int index, int length, IComparer<T>? comparer = null);
 }
